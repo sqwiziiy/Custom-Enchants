@@ -10,7 +10,7 @@
   <script>
   (async () => {
     try {
-      const response = await fetch('wiki-base-3.2.2.html?v=3.2.5', { cache: 'no-cache' });
+      const response = await fetch('wiki-base-3.2.2.html?v=3.2.5-branch-map', { cache: 'no-cache' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       let html = await response.text();
 
@@ -25,11 +25,11 @@
       );
       html = html.replace(
         'Custom Enchants 3.2.2 is released for three Minecraft versions from separate branches. Pick the release that matches your server/client.',
-        'Custom Enchants 3.2.5 is the current release for Minecraft 1.21.1 and 1.21.11. Minecraft 1.20.1 remains on 3.2.4 because the Double Jump hotfix is not required there. Pick the release that matches your server/client.'
+        'Custom Enchants 3.2.5 is the current release for Minecraft 1.21.1 and 1.21.11. Minecraft 1.20.1 remains on 3.2.4 because the Double Jump hotfix is not required there. The main branch tracks the latest supported Minecraft version (currently 1.21.11); older supported versions have dedicated maintenance branches. Pick the release that matches your server/client.'
       );
       html = html.replace(
         'Custom Enchants 3.2.2 выпущен для трёх версий Minecraft из отдельных веток. Выберите релиз, который соответствует вашему серверу/клиенту.',
-        'Custom Enchants 3.2.5 — текущий релиз для Minecraft 1.21.1 и 1.21.11. Minecraft 1.20.1 остаётся на 3.2.4, потому что хотфикс Double Jump для него не требуется. Выберите релиз, соответствующий вашему серверу/клиенту.'
+        'Custom Enchants 3.2.5 — текущий релиз для Minecraft 1.21.1 и 1.21.11. Minecraft 1.20.1 остаётся на 3.2.4, потому что хотфикс Double Jump для него не требуется. Ветка main содержит код для самой новой поддерживаемой версии Minecraft (сейчас 1.21.11); для более ранних поддерживаемых версий используются отдельные ветки сопровождения. Выберите релиз, соответствующий вашему серверу/клиенту.'
       );
       html = html.replace(
         '<a href="https://github.com/sqwiziiy/Custom-Enchants/releases/tag/v3.2.2" target="_blank">v3.2.2</a>',
@@ -51,6 +51,9 @@
         'Справочник зачарований, конфигурации и сделки библиотекарей ниже — общая документация поддерживаемой линии 3.2.2. Всегда устанавливайте JAR и зависимости для вашей точной версии Minecraft.',
         'Справочник зачарований, конфигурации и сделки библиотекарей ниже — общая документация поддерживаемой линии 3.2.x. Minecraft 1.21.1/1.21.11 используют 3.2.5; Minecraft 1.20.1 остаётся на 3.2.4. Всегда устанавливайте JAR и зависимости для вашей точной версии Minecraft.'
       );
+
+      // The newest supported Minecraft version lives on main.
+      html = html.replace('<code>3.2/1.21.11</code>', '<code>main</code>');
 
       // Feedback current contract (3.2.3+).
       html = html.replace(
